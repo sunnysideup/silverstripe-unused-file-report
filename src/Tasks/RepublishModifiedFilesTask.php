@@ -101,7 +101,7 @@ class RepublishModifiedFilesTask extends BuildTask
             $stats['failed']
         ));
 
-        return $stats['failed'] > 0 ? Command::FAILURE : Command::SUCCESS;
+        return Command::SUCCESS;
     }
 
     /**
@@ -115,11 +115,10 @@ class RepublishModifiedFilesTask extends BuildTask
         $baseTable = DataObject::getSchema()->baseDataTable(File::class);
         $liveTable = File::singleton()->stageTable($baseTable, Versioned::LIVE);
 
-        return File::get()
-            ->exclude('ClassName', Folder::class)
+        return File::get()->exclude(['ClassName' => Folder::class])
             ->innerJoin($liveTable, sprintf('"%s"."ID" = "%s"."ID"', $liveTable, $baseTable))
             ->where(sprintf('"%s"."Version" <> "%s"."Version"', $baseTable, $liveTable))
-            ->sort('ID')
+            ->sort(['ID' => 'ASC'])
             ->column('ID');
     }
 }

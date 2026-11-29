@@ -157,10 +157,12 @@ class DeleteAllUnusedFiles extends BuildTask
                 if (!($file instanceof Image)) {
                     $output->writeln('... Skipping non-image file: ' . $file->getFilename());
                     return true;
-                } elseif ($file->getExtension() === 'svg') {
+                }
+                if ($file->getExtension() === 'svg') {
                     $output->writeln('... Skipping SVG file: ' . $file->getFilename());
                     return true;
-                } elseif ($file->getExtension() === 'pdf') {
+                }
+                if ($file->getExtension() === 'pdf') {
                     $output->writeln('... Skipping PDF file: ' . $file->getFilename());
                     return true;
                 }
@@ -179,13 +181,11 @@ class DeleteAllUnusedFiles extends BuildTask
             if ($this->deletePhysicalFile($file, $output)) {
                 DB::query('DELETE FROM "UnusedFileReportDB" WHERE "FileID" = ' . $id . ' LIMIT 1');
                 return true;
-            } else {
-                return false;
             }
-        } else {
-            DB::query('DELETE FROM "UnusedFileReportDB" WHERE "FileID" = ' . $id . ' LIMIT 1');
-            $output->writeln('ERROR: Could not find DB file to delete, ID is: ' . $id);
+            return false;
         }
+        DB::query('DELETE FROM "UnusedFileReportDB" WHERE "FileID" = ' . $id . ' LIMIT 1');
+        $output->writeln('ERROR: Could not find DB file to delete, ID is: ' . $id);
 
         return false;
     }

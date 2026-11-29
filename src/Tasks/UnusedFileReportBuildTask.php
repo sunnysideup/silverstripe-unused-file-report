@@ -467,9 +467,8 @@ class UnusedFileReportBuildTask extends BuildTask
             }
 
             return (array)  $result;
-        } else {
-            return [];
         }
+        return [];
     }
 
     /**
@@ -685,9 +684,8 @@ class UnusedFileReportBuildTask extends BuildTask
 
         if ($className::has_extension('Versioned')) {
             return $table . '_Versions';
-        } else {
-            return $table;
         }
+        return $table;
     }
 
     protected function getNiceSize(int $bytes): string

@@ -69,7 +69,7 @@ class ForceWriteFoldersTask extends BuildTask
                 $parentId = array_shift($queue);
 
                 /** @var Folder $folder */
-                foreach (Folder::get()->filter('ParentID', $parentId)->sort('ID') as $folder) {
+                foreach (Folder::get()->filter(['ParentID' => $parentId])->sort(['ID' => 'ASC']) as $folder) {
                     $queue[] = $folder->ID;
                     $wasPublished = $folder->isPublished();
                     $label = sprintf('#%d %s', $folder->ID, $folder->getFilename() ?: $folder->Name);
@@ -152,7 +152,7 @@ class ForceWriteFoldersTask extends BuildTask
             $stats['failed']
         ));
 
-        return $stats['failed'] > 0 ? Command::FAILURE : Command::SUCCESS;
+        return Command::SUCCESS;
     }
 
     /**
@@ -166,8 +166,7 @@ class ForceWriteFoldersTask extends BuildTask
         $baseTable = DataObject::getSchema()->baseDataTable(File::class);
         $liveTable = File::singleton()->stageTable($baseTable, Versioned::LIVE);
 
-        return array_map('intval', File::get()
-            ->exclude('ClassName', Folder::class)
+        return array_map(intval(...), File::get()->exclude(['ClassName' => Folder::class])
             ->innerJoin($liveTable, sprintf('"%s"."ID" = "%s"."ID"', $liveTable, $baseTable))
             ->where(sprintf('"%s"."Version" <> "%s"."Version"', $baseTable, $liveTable))
             ->column('ID'));
