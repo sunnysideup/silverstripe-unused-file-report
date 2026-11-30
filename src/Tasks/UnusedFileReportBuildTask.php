@@ -30,25 +30,21 @@ class UnusedFileReportBuildTask extends BuildTask
 {
     /**
      * {@inheritDoc}
-     * @var string
      */
     protected static string $commandName = 'unused-file-report-build';
 
     /**
      * {@inheritDoc}
-     * @var string
      */
     protected string $title = 'Build table for Unused File Reports';
 
     /**
      * {@inheritDoc}
-     * @var string
      */
     protected static string $description = 'A task that collects data on unused files';
 
     /**
      * {@inheritDoc}
-     * @var boolean
      */
     private static bool $is_enabled = true;
 
@@ -226,8 +222,6 @@ class UnusedFileReportBuildTask extends BuildTask
 
     /**
      * Get the IDs of all files that are in use on the site.
-     *
-     * @return array
      */
     protected function getUsedFiles(): array
     {
@@ -258,8 +252,6 @@ class UnusedFileReportBuildTask extends BuildTask
 
     /**
      * Get all the candidate classes to check for File or Image references.
-     *
-     * @return array
      */
     protected function getClassesToCheck(): array
     {
@@ -319,8 +311,6 @@ class UnusedFileReportBuildTask extends BuildTask
      * Flatten any multi dimensional arrays.
      *
      * @param [type] $array
-     *
-     * @return array
      */
     public function flatten(array $array): array
     {
@@ -343,7 +333,6 @@ class UnusedFileReportBuildTask extends BuildTask
      * Build a query string to get the file IDs for all relationship types
      *
      * @param array $relationships All relationships of type 'has_one', 'has_many' and 'many_many'
-     * @return string
      */
     protected function getRelationshipFileQuery(array $relationships): string
     {
@@ -357,7 +346,6 @@ class UnusedFileReportBuildTask extends BuildTask
      * Build a query to get file IDs for has_one relationships
      *
      * @param array $hasOneClasses Classes and their relationships of type 'has_one'
-     * @return string
      */
     protected function getHasOneQuery(array $hasOneClasses): string
     {
@@ -386,7 +374,6 @@ class UnusedFileReportBuildTask extends BuildTask
      * Build a query to get file IDs for has_many relationships
      *
      * @param array $hasManyClasses Classes and their relationships of type 'has_many'
-     * @return string
      */
     protected function getHasManyQuery(array $hasManyClasses): string
     {
@@ -413,7 +400,6 @@ class UnusedFileReportBuildTask extends BuildTask
      * Build a query to get file IDs for many_many relationships
      *
      * @param array $manyManyClasses Classes and their relationships of type 'many_many'
-     * @return string
      */
     protected function getManyManyQuery(array $manyManyClasses): string
     {
@@ -453,7 +439,6 @@ class UnusedFileReportBuildTask extends BuildTask
      * Run the query to get the file IDs referenced by all relationships
      *
      * @param string $query SQL query to run
-     * @return array
      */
     protected function getRelatedFileIDs(string $query): array
     {
@@ -475,7 +460,6 @@ class UnusedFileReportBuildTask extends BuildTask
      * Get all the classes that have references to HTMLText content
      *
      * @param array $candidates Candidate class names
-     * @return array
      */
     protected function getContentClasses(array $candidates): array
     {
@@ -488,16 +472,13 @@ class UnusedFileReportBuildTask extends BuildTask
             );
         }
 
-        $contentClasses = array_filter($contentClasses);
-
-        return $contentClasses;
+        return array_filter($contentClasses);
     }
 
     /**
      * Build a set of queries to get content of all HTMLText fields
      *
      * @param array $contentClasses Classes and their HTMLText fields
-     * @return array
      */
     protected function getContentQuery(array $contentClasses): array
     {
@@ -525,7 +506,6 @@ class UnusedFileReportBuildTask extends BuildTask
     /**
      * Get the IDs of all image and file references in HTML content
      * @param array $queries Array of SQL queries to get the content fields
-     * @return array
      */
     protected function getContentIds(array $queries): array
     {
@@ -560,7 +540,7 @@ class UnusedFileReportBuildTask extends BuildTask
     protected function extractImageReferences(array $content): array
     {
         $allImages = (object) ['images' => []];
-        $contents = (array) $content;
+        $contents = $content;
         array_walk(
             $contents,
             function ($value, $_, $accumulator) {
@@ -585,7 +565,7 @@ class UnusedFileReportBuildTask extends BuildTask
     protected function extractFileReferences(array $content): array
     {
         $allFiles = (object) ['files' => []];
-        $contents = (array) $content;
+        $contents = $content;
         array_walk(
             $contents,
             function ($value, $_, $accumulator) {
@@ -597,9 +577,8 @@ class UnusedFileReportBuildTask extends BuildTask
             },
             $allFiles,
         );
-        $fileIds = array_unique($allFiles->files);
 
-        return $fileIds;
+        return array_unique($allFiles->files);
     }
 
     /**

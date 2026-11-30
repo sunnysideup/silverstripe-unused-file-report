@@ -29,19 +29,16 @@ class DeleteAllUnusedFiles extends BuildTask
 {
     /**
      * {@inheritDoc}
-     * @var string
      */
     protected static string $commandName = 'delete-all-unused-files';
 
     /**
      * {@inheritDoc}
-     * @var string
      */
     protected string $title = 'Delete all unused files';
 
     /**
      * {@inheritDoc}
-     * @var string
      */
     protected static string $description = 'All the files that currently listed in the unused file report will be deleted. Dry run by default: use --forreal to really delete. Images are only deleted if skip_deleting_images is set to false.';
 
@@ -218,17 +215,12 @@ class DeleteAllUnusedFiles extends BuildTask
                 } else {
                     $output->writeln('... Deletion did not work successfully: ' . $path);
                 }
-
-                if (file_exists($path)) {
-                    $output->writeln('ERROR: Could not delete file: ' . $path);
-                    return false;
-                }
-            } else {
-                return true;
+                $output->writeln('ERROR: Could not delete file: ' . $path);
+                return false;
             }
-        } else {
-            $output->writeln('ERROR: Could not find filename for File with ID: ' . $file->ID);
+            return true;
         }
+        $output->writeln('ERROR: Could not find filename for File with ID: ' . $file->ID);
 
         return false;
     }

@@ -41,7 +41,7 @@ class UnusedFilesReport extends Report
     #[Override]
     public function columns()
     {
-        $fields = [
+        return [
             'ID' => 'File ID',
             'Created' => [
                 'title' => 'Created',
@@ -78,7 +78,6 @@ class UnusedFilesReport extends Report
             ],
             'Version' => 'Version',
         ];
-        return $fields;
     }
 
     public function getColumns()
