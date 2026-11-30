@@ -3,6 +3,7 @@
 namespace RobIngram\SilverStripe\UnusedFileReport\Reports;
 
 use Override;
+use SilverStripe\Core\Convert;
 use SilverStripe\Reports\Report;
 use SilverStripe\Security\Member;
 use SilverStripe\Forms\FieldList;
@@ -56,7 +57,7 @@ class UnusedFilesReport extends Report
                 'formatting' => fn ($value, $item) => sprintf(
                     "<a href='%s' target=\"_blank\">%s</a>",
                     Controller::join_links(singleton(AssetAdmin::class)->Link('EditForm'), 'field/File/item', $item->ID, 'edit'),
-                    $value,
+                    Convert::raw2xml($value),
                 ),
             ],
             'FileSize' => [

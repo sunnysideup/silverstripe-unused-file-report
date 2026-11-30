@@ -77,7 +77,7 @@ class UnusedFileReportBuildTask extends BuildTask
 
     public const MANY_MANY_QUERY_TEMPLATE = 'SELECT "%sID" AS file_id FROM "%s_%s" WHERE "%sID" > 0';
 
-    public const CONTENT_QUERY_TEMPLATE = 'SELECT "%s" AS content FROM "%s" WHERE "%s" IS NOT NULL AND "%s" != \'\' AND ("%s" LIKE \'%%img%%\' OR %s LIKE \'%%file_link%%\')';
+    public const CONTENT_QUERY_TEMPLATE = 'SELECT "%s" AS content FROM "%s" WHERE "%s" IS NOT NULL AND "%s" != \'\' AND ("%s" LIKE \'%%img%%\' OR "%s" LIKE \'%%file_link%%\')';
 
     public const LARGE_QUERY_BATCH_SIZE = 500;
 
