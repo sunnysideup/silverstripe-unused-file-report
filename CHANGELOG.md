@@ -1,3 +1,7 @@
+## [Unreleased] — from 2e19578 to 2e19578 (2026-12-14)
+
+Baseline: vetting starts here. Earlier commits were not vetted by this tool.
+
 ## 3.0.2
 
 * Fix invalid SQL in getManyManyQuery (@Sitetools)
